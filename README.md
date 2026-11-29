@@ -201,7 +201,10 @@ flowchart LR
 
 ## Arquitetura
 
-*(Será detalhada no Commit 2 — Projeto Estrutural com o Diagrama de Classes e estrutura de pacotes Spring Boot.)*
+O sistema segue uma arquitetura em camadas no Back-end (**Controller → Service → Repository → Model**) integrada a um Front-end SPA em **React + Vite** e persistência em **MongoDB Atlas**.
+
+- [Diagrama de Casos de Uso](./docs/diagrama-casos-de-uso.md)
+- [Diagrama de Classes](./docs/diagrama-classes.md)
 
 ---
 
@@ -227,7 +230,7 @@ flowchart LR
 
 ## Autores
 
-- **Aluno(a):** *(Preencher com seu nome, GitHub e e-mail)*
+- **Keven Lino** — Engenharia de Software, PUC Minas
 
 ---
 
