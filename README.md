@@ -1,6 +1,6 @@
-# Sistema de Matrículas Universitárias
+﻿# Sistema de MatrÃ­culas UniversitÃ¡rias
 
-> Sistema web para gerenciamento de matrículas acadêmicas, currículos semestrais, turmas e notificações de cobrança — Laboratório 03 (DIAW - Engenharia de Software, PUC Minas).
+> Sistema web para gerenciamento de matrÃ­culas acadÃªmicas, currÃ­culos semestrais, turmas e notificaÃ§Ãµes de cobranÃ§a â€” LaboratÃ³rio 03 (DIAW - Engenharia de Software, PUC Minas).
 
 ---
 
@@ -14,70 +14,70 @@
 
 ---
 
-## Índice
+## Ãndice
 
 - [Sobre o Projeto](#sobre-o-projeto)
 - [Funcionalidades Principais](#funcionalidades-principais)
-- [Modelo de Análise — Casos de Uso](#modelo-de-análise--casos-de-uso)
-- [Histórias de Usuário](#histórias-de-usuário)
+- [Modelo de AnÃ¡lise â€” Casos de Uso](#modelo-de-anÃ¡lise--casos-de-uso)
+- [HistÃ³rias de UsuÃ¡rio](#histÃ³rias-de-usuÃ¡rio)
 - [Tecnologias Utilizadas](#tecnologias-utilizadas)
 - [Arquitetura](#arquitetura)
-- [Instalação e Execução](#instalação-e-execução)
+- [InstalaÃ§Ã£o e ExecuÃ§Ã£o](#instalaÃ§Ã£o-e-execuÃ§Ã£o)
 - [Estrutura de Pastas](#estrutura-de-pastas)
 - [Autores](#autores)
 - [Agradecimentos](#agradecimentos)
-- [Licença](#licença)
+- [LicenÃ§a](#licenÃ§a)
 
 ---
 
 ## Sobre o Projeto
 
-O **Sistema de Matrículas Universitárias** informatiza o processo semestral de inscrição de alunos em disciplinas, geração de currículos pela secretaria e acompanhamento de turmas pelos professores.
+O **Sistema de MatrÃ­culas UniversitÃ¡rias** informatiza o processo semestral de inscriÃ§Ã£o de alunos em disciplinas, geraÃ§Ã£o de currÃ­culos pela secretaria e acompanhamento de turmas pelos professores.
 
-- **Motivação:** Substituir controles manuais de matrícula por um fluxo centralizado com validação automática de vagas, limites de disciplinas e status de turmas.
-- **Problema resolvido:** Garante o cumprimento das regras acadêmicas (máximo de 4 obrigatórias e 2 optativas, teto de 60 alunos por disciplina, mínimo de 3 alunos para ativação ao fim do período) e notifica automaticamente o sistema de cobranças após a inscrição do aluno.
-- **Contexto:** Projeto acadêmico da disciplina **DIAW** (Desenvolvimento e Integração de Aplicações Web) — Engenharia de Software, PUC Minas, ministrada pelo Prof. João Paulo Carneiro Aramuni.
+- **MotivaÃ§Ã£o:** Substituir controles manuais de matrÃ­cula por um fluxo centralizado com validaÃ§Ã£o automÃ¡tica de vagas, limites de disciplinas e status de turmas.
+- **Problema resolvido:** Garante o cumprimento das regras acadÃªmicas (mÃ¡ximo de 4 obrigatÃ³rias e 2 optativas, teto de 60 alunos por disciplina, mÃ­nimo de 3 alunos para ativaÃ§Ã£o ao fim do perÃ­odo) e notifica automaticamente o sistema de cobranÃ§as apÃ³s a inscriÃ§Ã£o do aluno.
+- **Contexto:** Projeto acadÃªmico da disciplina **DIAW** (Desenvolvimento e IntegraÃ§Ã£o de AplicaÃ§Ãµes Web) â€” Engenharia de Software, PUC Minas, ministrada pelo Prof. JoÃ£o Paulo Carneiro Aramuni.
 
 ---
 
 ## Funcionalidades Principais
 
-- **Autenticação Obrigatória:** Login com usuário e senha para os três perfis (`ALUNO`, `PROFESSOR`, `SECRETARIA`).
-- **Gestão Acadêmica (Secretaria):** Cadastro de cursos, disciplinas, professores, alunos, geração do currículo semestral e abertura/encerramento do período de matrículas.
-- **Matrícula e Cancelamento (Aluno):** Seleção de até 4 disciplinas obrigatórias (1ª opção) e até 2 optativas (alternativas) durante o período aberto, com cancelamento permitido.
-- **Controle de Vagas e Turmas:** Bloqueio automático ao atingir 60 alunos e cancelamento de disciplinas com menos de 3 inscritos ao encerrar o período.
-- **Consulta de Turmas (Professor):** Visualização dos alunos matriculados em cada disciplina sob sua responsabilidade.
-- **Notificação de Cobrança:** Registro de notificação ao sistema de cobranças sempre que o aluno efetiva sua inscrição no semestre.
+- **AutenticaÃ§Ã£o ObrigatÃ³ria:** Login com usuÃ¡rio e senha para os trÃªs perfis (`ALUNO`, `PROFESSOR`, `SECRETARIA`).
+- **GestÃ£o AcadÃªmica (Secretaria):** Cadastro de cursos, disciplinas, professores, alunos, geraÃ§Ã£o do currÃ­culo semestral e abertura/encerramento do perÃ­odo de matrÃ­culas.
+- **MatrÃ­cula e Cancelamento (Aluno):** SeleÃ§Ã£o de atÃ© 4 disciplinas obrigatÃ³rias (1Âª opÃ§Ã£o) e atÃ© 2 optativas (alternativas) durante o perÃ­odo aberto, com cancelamento permitido.
+- **Controle de Vagas e Turmas:** Bloqueio automÃ¡tico ao atingir 60 alunos e cancelamento de disciplinas com menos de 3 inscritos ao encerrar o perÃ­odo.
+- **Consulta de Turmas (Professor):** VisualizaÃ§Ã£o dos alunos matriculados em cada disciplina sob sua responsabilidade.
+- **NotificaÃ§Ã£o de CobranÃ§a:** Registro de notificaÃ§Ã£o ao sistema de cobranÃ§as sempre que o aluno efetiva sua inscriÃ§Ã£o no semestre.
 
 ---
 
-## Modelo de Análise — Casos de Uso
+## Modelo de AnÃ¡lise â€” Casos de Uso
 
-Diagrama detalhado também disponível em [`docs/diagrama-casos-de-uso.md`](./docs/diagrama-casos-de-uso.md).
+Diagrama detalhado tambÃ©m disponÃ­vel em [`docs/diagrama-casos-de-uso.md`](./docs/diagrama-casos-de-uso.md).
 
 ```mermaid
 flowchart LR
-    Usuario(["Usuário"])
+    Usuario(["UsuÃ¡rio"])
     Aluno(["Aluno"])
     Professor(["Professor"])
     Secretaria(["Secretaria"])
-    Cobranca(["Sistema de Cobranças"])
+    Cobranca(["Sistema de CobranÃ§as"])
 
     Aluno --> Usuario
     Professor --> Usuario
     Secretaria --> Usuario
 
-    subgraph Sistema["Sistema de Matrículas Universitárias"]
+    subgraph Sistema["Sistema de MatrÃ­culas UniversitÃ¡rias"]
         UC01["UC01 - Realizar Login"]
         UC02["UC02 - Matricular-se em Disciplinas"]
-        UC03["UC03 - Cancelar Matrícula"]
-        UC04["UC04 - Consultar Minhas Matrículas"]
-        UC05["UC05 - Notificar Sistema de Cobranças"]
+        UC03["UC03 - Cancelar MatrÃ­cula"]
+        UC04["UC04 - Consultar Minhas MatrÃ­culas"]
+        UC05["UC05 - Notificar Sistema de CobranÃ§as"]
         UC06["UC06 - Consultar Alunos por Disciplina"]
         UC07["UC07 - Gerenciar Cursos"]
-        UC08["UC08 - Gerenciar Disciplinas e Currículo"]
+        UC08["UC08 - Gerenciar Disciplinas e CurrÃ­culo"]
         UC09["UC09 - Gerenciar Professores e Alunos"]
-        UC10["UC10 - Gerenciar Período de Matrículas"]
+        UC10["UC10 - Gerenciar PerÃ­odo de MatrÃ­culas"]
     end
 
     Usuario --- UC01
@@ -95,90 +95,90 @@ flowchart LR
 
 ---
 
-## Histórias de Usuário
+## HistÃ³rias de UsuÃ¡rio
 
-### Épico 1 — Autenticação e Acesso
+### Ã‰pico 1 â€” AutenticaÃ§Ã£o e Acesso
 
-- **US01 — Login no Sistema**  
-  **Como** usuário (Aluno, Professor ou Secretaria),  
-  **quero** autenticar-me com meu usuário e senha,  
+- **US01 â€” Login no Sistema**  
+  **Como** usuÃ¡rio (Aluno, Professor ou Secretaria),  
+  **quero** autenticar-me com meu usuÃ¡rio e senha,  
   **para** acessar apenas as funcionalidades correspondentes ao meu perfil.  
-  **Critérios de Aceitação:**
-  - O sistema deve validar usuário e senha armazenados no banco.
-  - Credenciais inválidas devem retornar mensagem clara de erro sem liberar acesso.
-  - Usuários autenticados são direcionados à visão do seu perfil.
+  **CritÃ©rios de AceitaÃ§Ã£o:**
+  - O sistema deve validar usuÃ¡rio e senha armazenados no banco.
+  - Credenciais invÃ¡lidas devem retornar mensagem clara de erro sem liberar acesso.
+  - UsuÃ¡rios autenticados sÃ£o direcionados Ã  visÃ£o do seu perfil.
 
 ---
 
-### Épico 2 — Gestão Acadêmica (Secretaria)
+### Ã‰pico 2 â€” GestÃ£o AcadÃªmica (Secretaria)
 
-- **US02 — Gerenciar Cursos**  
+- **US02 â€” Gerenciar Cursos**  
   **Como** membro da Secretaria,  
-  **quero** cadastrar e listar cursos com nome e número de créditos,  
-  **para** estruturar a oferta acadêmica da universidade.  
-  **Critérios de Aceitação:**
-  - Todo curso possui nome e quantidade de créditos positiva.
+  **quero** cadastrar e listar cursos com nome e nÃºmero de crÃ©ditos,  
+  **para** estruturar a oferta acadÃªmica da universidade.  
+  **CritÃ©rios de AceitaÃ§Ã£o:**
+  - Todo curso possui nome e quantidade de crÃ©ditos positiva.
 
-- **US03 — Gerenciar Disciplinas e Currículo Semestral**  
+- **US03 â€” Gerenciar Disciplinas e CurrÃ­culo Semestral**  
   **Como** membro da Secretaria,  
-  **quero** criar disciplinas vinculadas a um curso e a um professor, definindo se são obrigatórias ou optativas no currículo do semestre,  
-  **para** disponibilizá-las no período de matrículas.  
-  **Critérios de Aceitação:**
-  - Cada disciplina inicia com limite máximo de 60 vagas.
-  - A disciplina é vinculada a um curso e a um professor responsável.
+  **quero** criar disciplinas vinculadas a um curso e a um professor, definindo se sÃ£o obrigatÃ³rias ou optativas no currÃ­culo do semestre,  
+  **para** disponibilizÃ¡-las no perÃ­odo de matrÃ­culas.  
+  **CritÃ©rios de AceitaÃ§Ã£o:**
+  - Cada disciplina inicia com limite mÃ¡ximo de 60 vagas.
+  - A disciplina Ã© vinculada a um curso e a um professor responsÃ¡vel.
 
-- **US04 — Gerenciar Professores e Alunos**  
+- **US04 â€” Gerenciar Professores e Alunos**  
   **Como** membro da Secretaria,  
   **quero** cadastrar professores e alunos com suas credenciais de acesso,  
-  **para** que possam utilizar o sistema de matrículas.
+  **para** que possam utilizar o sistema de matrÃ­culas.
 
-- **US05 — Abrir e Encerrar Período de Matrículas**  
+- **US05 â€” Abrir e Encerrar PerÃ­odo de MatrÃ­culas**  
   **Como** membro da Secretaria,  
-  **quero** abrir e encerrar o período de matrículas do semestre,  
+  **quero** abrir e encerrar o perÃ­odo de matrÃ­culas do semestre,  
   **para** controlar quando alunos podem se matricular ou cancelar e consolidar as turmas ativas.  
-  **Critérios de Aceitação:**
-  - Alunos só podem se matricular ou cancelar enquanto o período estiver aberto.
-  - Ao encerrar o período, disciplinas com **menos de 3 alunos** são marcadas como **CANCELADA**.
+  **CritÃ©rios de AceitaÃ§Ã£o:**
+  - Alunos sÃ³ podem se matricular ou cancelar enquanto o perÃ­odo estiver aberto.
+  - Ao encerrar o perÃ­odo, disciplinas com **menos de 3 alunos** sÃ£o marcadas como **CANCELADA**.
   - Disciplinas com **3 ou mais alunos** permanecem **ATIVA** para o semestre seguinte.
 
 ---
 
-### Épico 3 — Matrículas (Aluno)
+### Ã‰pico 3 â€” MatrÃ­culas (Aluno)
 
-- **US06 — Matricular-se em Disciplinas**  
+- **US06 â€” Matricular-se em Disciplinas**  
   **Como** Aluno,  
-  **quero** me matricular em até 4 disciplinas obrigatórias (1ª opção) e até 2 optativas (alternativas) durante o período de matrículas,  
-  **para** cursar as matérias do meu semestre.  
-  **Critérios de Aceitação:**
-  - Não permitir mais de 4 disciplinas obrigatórias nem mais de 2 optativas por semestre.
-  - Não permitir matrícula em disciplina que já atingiu **60 alunos** (inscrições encerradas).
-  - Não permitir matrícula duplicada na mesma disciplina.
-  - Só permitir matrícula quando o período de matrículas estiver aberto.
+  **quero** me matricular em atÃ© 4 disciplinas obrigatÃ³rias (1Âª opÃ§Ã£o) e atÃ© 2 optativas (alternativas) durante o perÃ­odo de matrÃ­culas,  
+  **para** cursar as matÃ©rias do meu semestre.  
+  **CritÃ©rios de AceitaÃ§Ã£o:**
+  - NÃ£o permitir mais de 4 disciplinas obrigatÃ³rias nem mais de 2 optativas por semestre.
+  - NÃ£o permitir matrÃ­cula em disciplina que jÃ¡ atingiu **60 alunos** (inscriÃ§Ãµes encerradas).
+  - NÃ£o permitir matrÃ­cula duplicada na mesma disciplina.
+  - SÃ³ permitir matrÃ­cula quando o perÃ­odo de matrÃ­culas estiver aberto.
 
-- **US07 — Cancelar Matrícula**  
+- **US07 â€” Cancelar MatrÃ­cula**  
   **Como** Aluno,  
-  **quero** cancelar uma matrícula realizada anteriormente enquanto o período estiver aberto,  
+  **quero** cancelar uma matrÃ­cula realizada anteriormente enquanto o perÃ­odo estiver aberto,  
   **para** ajustar minha grade antes do fechamento do semestre.  
-  **Critérios de Aceitação:**
-  - Só é possível cancelar com o período de matrículas aberto.
-  - A vaga é liberada imediatamente na disciplina.
+  **CritÃ©rios de AceitaÃ§Ã£o:**
+  - SÃ³ Ã© possÃ­vel cancelar com o perÃ­odo de matrÃ­culas aberto.
+  - A vaga Ã© liberada imediatamente na disciplina.
 
-- **US08 — Notificação ao Sistema de Cobranças**  
-  **Como** Sistema de Matrículas,  
-  **quero** notificar o sistema de cobranças quando um aluno se inscreve no semestre,  
+- **US08 â€” NotificaÃ§Ã£o ao Sistema de CobranÃ§as**  
+  **Como** Sistema de MatrÃ­culas,  
+  **quero** notificar o sistema de cobranÃ§as quando um aluno se inscreve no semestre,  
   **para** que o aluno seja cobrado pelas disciplinas matriculadas.  
-  **Critérios de Aceitação:**
-  - Toda inscrição/atualização de matrícula no semestre gera um registro de notificação para o sistema de cobranças contendo aluno, semestre e lista de disciplinas.
+  **CritÃ©rios de AceitaÃ§Ã£o:**
+  - Toda inscriÃ§Ã£o/atualizaÃ§Ã£o de matrÃ­cula no semestre gera um registro de notificaÃ§Ã£o para o sistema de cobranÃ§as contendo aluno, semestre e lista de disciplinas.
 
 ---
 
-### Épico 4 — Acompanhamento Docente (Professor)
+### Ã‰pico 4 â€” Acompanhamento Docente (Professor)
 
-- **US09 — Consultar Alunos Matriculados**  
+- **US09 â€” Consultar Alunos Matriculados**  
   **Como** Professor,  
   **quero** visualizar as disciplinas que ministro e a lista de alunos matriculados em cada uma,  
-  **para** acompanhar a composição das minhas turmas.  
-  **Critérios de Aceitação:**
+  **para** acompanhar a composiÃ§Ã£o das minhas turmas.  
+  **CritÃ©rios de AceitaÃ§Ã£o:**
   - O professor visualiza suas disciplinas, quantidade de inscritos, status da turma e nomes dos alunos matriculados.
 
 ---
@@ -188,29 +188,29 @@ flowchart LR
 ### Front-end
 - **Biblioteca:** React
 - **Build Tool:** Vite
-- **Estilização:** CSS puro minimalista (paleta branco e azul)
+- **EstilizaÃ§Ã£o:** CSS puro minimalista (paleta branco e azul)
 
 ### Back-end
 - **Linguagem:** Java 25 (JDK 25)
 - **Framework:** Spring Boot 4.0.x
 - **Build:** Apache Maven (Maven Wrapper)
 - **Banco de Dados:** MongoDB Atlas (Spring Data MongoDB)
-- **Autenticação:** Validação de usuário e senha (BCrypt + token de sessão)
+- **AutenticaÃ§Ã£o:** ValidaÃ§Ã£o de usuÃ¡rio e senha (BCrypt + token de sessÃ£o)
 
 ---
 
 ## Arquitetura
 
-O sistema segue uma arquitetura em camadas no Back-end (**Controller → Service → Repository → Model**) integrada a um Front-end SPA em **React + Vite** e persistência em **MongoDB Atlas**.
+O sistema segue uma arquitetura em camadas no Back-end (**Controller â†’ Service â†’ Repository â†’ Model**) integrada a um Front-end SPA em **React + Vite** e persistÃªncia em **MongoDB Atlas**.
 
 - [Diagrama de Casos de Uso](./docs/diagrama-casos-de-uso.md)
 - [Diagrama de Classes](./docs/diagrama-classes.md)
 
 ---
 
-## Instalação e Execução
+## InstalaÃ§Ã£o e ExecuÃ§Ã£o
 
-*(Será detalhada após a criação dos projetos Back-end e Front-end nos próximos commits.)*
+*(SerÃ¡ detalhada apÃ³s a criaÃ§Ã£o dos projetos Back-end e Front-end nos prÃ³ximos commits.)*
 
 ---
 
@@ -218,29 +218,29 @@ O sistema segue uma arquitetura em camadas no Back-end (**Controller → Service
 
 ```text
 .
-├── docs/
-│   └── diagrama-casos-de-uso.md
-├── backend/       # (Commit 2) Projeto Spring Boot 4.0.x + Java 25
-├── frontend/      # (Commit 4) Projeto React + Vite
-├── .gitignore
-└── README.md
+â”œâ”€â”€ docs/
+â”‚   â””â”€â”€ diagrama-casos-de-uso.md
+â”œâ”€â”€ backend/       # (Commit 2) Projeto Spring Boot 4.0.x + Java 25
+â”œâ”€â”€ frontend/      # (Commit 4) Projeto React + Vite
+â”œâ”€â”€ .gitignore
+â””â”€â”€ README.md
 ```
 
 ---
 
 ## Autores
 
-- **Keven Lino** — Engenharia de Software, PUC Minas
+- **Keven Lino** â€” Engenharia de Software, PUC Minas
 
 ---
 
 ## Agradecimentos
 
-- **Engenharia de Software PUC Minas** — Pelo apoio institucional e estrutura acadêmica.
-- **Prof. Dr. João Paulo Carneiro Aramuni** — Pelos ensinamentos na disciplina de Desenvolvimento e Integração de Aplicações Web (DIAW).
+- **Engenharia de Software PUC Minas** â€” Pelo apoio institucional e estrutura acadÃªmica.
+- **Prof. Dr. JoÃ£o Paulo Carneiro Aramuni** â€” Pelos ensinamentos na disciplina de Desenvolvimento e IntegraÃ§Ã£o de AplicaÃ§Ãµes Web (DIAW).
 
 ---
 
-## Licença
+## LicenÃ§a
 
-Este projeto é distribuído sob a Licença MIT.
+Este projeto Ã© distribuÃ­do sob a LicenÃ§a MIT.

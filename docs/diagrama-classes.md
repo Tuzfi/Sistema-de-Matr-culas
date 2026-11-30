@@ -1,6 +1,6 @@
-# Projeto Estrutural — Diagrama de Classes
+﻿# Projeto Estrutural â€” Diagrama de Classes
 
-Diagrama de classes do **Sistema de Matrículas Universitárias**, alinhado ao modelo de domínio e aos pacotes do back-end Spring Boot.
+Diagrama de classes do **Sistema de MatrÃ­culas UniversitÃ¡rias**, alinhado ao modelo de domÃ­nio e aos pacotes do back-end Spring Boot.
 
 ```mermaid
 classDiagram
@@ -113,7 +113,7 @@ classDiagram
     Usuario <|-- Secretaria
     Usuario --> PerfilUsuario
 
-    Curso "1" o-- "*" Disciplina : compõe
+    Curso "1" o-- "*" Disciplina : compÃµe
     Professor "1" --> "*" Disciplina : ministra
     Disciplina --> TipoDisciplina
     Disciplina --> StatusDisciplina
@@ -124,4 +124,37 @@ classDiagram
     Matricula --> TipoDisciplina
     Matricula --> StatusMatricula
     Aluno "1" --> "*" NotificacaoCobranca : gera
+
+    class AuthService {
+        +login(String login, String senha) LoginResponse
+        +validarSessao(String authHeader) Usuario
+        +exigirPerfil(String authHeader, PerfilUsuario... perfis) Usuario
+        +logout(String authHeader) void
+    }
+
+    class MatriculaService {
+        +matricularAluno(String alunoId, String disciplinaId, String semestre) Matricula
+        +cancelarMatricula(String alunoId, String matriculaId) void
+        +listarMatriculasAluno(String alunoId, String semestre) List~MatriculaDetalheDto~
+    }
+
+    class SecretariaService {
+        +criarCurso(Curso curso) Curso
+        +criarDisciplina(Disciplina disciplina) Disciplina
+        +gerarCurriculoSemestral(String semestre, List~String~ ids) CurriculoSemestral
+        +abrirPeriodoMatricula(String semestre) CurriculoSemestral
+        +encerrarPeriodoMatricula(String semestre) CurriculoSemestral
+    }
+
+    class ProfessorService {
+        +listarDisciplinasProfessor(String professorId) List~DisciplinaDetalheDto~
+        +listarAlunosDaDisciplina(String professorId, String disciplinaId) List~UsuarioResumoDto~
+    }
+
+    class SistemaCobrancasService {
+        +notificarInscricao(String alunoId, String semestre, List~String~ ids) NotificacaoCobranca
+        +listarPorAluno(String alunoId) List~NotificacaoCobranca~
+    }
+
+    MatriculaService --> SistemaCobrancasService : notifica
 ```
