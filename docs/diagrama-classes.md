@@ -1,6 +1,6 @@
-﻿# Projeto Estrutural â€” Diagrama de Classes
+# Projeto Estrutural — Diagrama de Classes
 
-Diagrama de classes do **Sistema de MatrÃ­culas UniversitÃ¡rias**, alinhado ao modelo de domÃ­nio e aos pacotes do back-end Spring Boot.
+Diagrama de classes do **Sistema de Matrículas Universitárias**, alinhado ao modelo de domínio e aos serviços implementados no back-end Spring Boot.
 
 ```mermaid
 classDiagram
@@ -104,8 +104,54 @@ classDiagram
         -String alunoId
         -String semestre
         -List~String~ disciplinasIds
+        -int totalCreditos
         -LocalDateTime dataNotificacao
         -String mensagem
+    }
+
+    class PasswordUtil {
+        +gerarHash(String senha) String
+        +verificar(String senha, String hash) boolean
+    }
+
+    class AuthService {
+        +login(String login, String senha) LoginResponse
+        +validarSessao(String authHeader) Usuario
+        +exigirPerfil(String authHeader, PerfilUsuario... perfis) Usuario
+        +logout(String authHeader) void
+    }
+
+    class SecretariaService {
+        +criarCurso(Curso) Curso
+        +atualizarCurso(String id, CriarCursoRequest) Curso
+        +excluirCurso(String id) void
+        +criarDisciplina(Disciplina) Disciplina
+        +atualizarDisciplina(String id, CriarDisciplinaRequest) Disciplina
+        +excluirDisciplina(String id) void
+        +cadastrarProfessor(Professor, String senha) UsuarioResumoDto
+        +cadastrarAluno(Aluno, String senha) UsuarioResumoDto
+        +atualizarUsuario(String id, AtualizarUsuarioRequest) UsuarioResumoDto
+        +excluirUsuario(String id) void
+        +gerarCurriculoSemestral(String semestre, List~String~ ids) CurriculoSemestral
+        +abrirPeriodoMatricula(String semestre) CurriculoSemestral
+        +encerrarPeriodoMatricula(String semestre) CurriculoSemestral
+    }
+
+    class MatriculaService {
+        +matricularAluno(String alunoId, String disciplinaId, String semestre) Matricula
+        +cancelarMatricula(String alunoId, String matriculaId) void
+        +listarMatriculasAluno(String alunoId, String semestre) List~MatriculaDetalheDto~
+    }
+
+    class ProfessorService {
+        +listarDisciplinasProfessor(String professorId) List~DisciplinaDetalheDto~
+        +listarAlunosDaDisciplina(String professorId, String disciplinaId) List~UsuarioResumoDto~
+    }
+
+    class SistemaCobrancasService {
+        +notificarInscricao(String alunoId, String semestre, List~String~ ids, int creditos, List~String~ codigos) NotificacaoCobranca
+        +listarPorAluno(String alunoId) List~NotificacaoCobranca~
+        +listarTodas() List~NotificacaoCobranca~
     }
 
     Usuario <|-- Aluno
@@ -113,7 +159,7 @@ classDiagram
     Usuario <|-- Secretaria
     Usuario --> PerfilUsuario
 
-    Curso "1" o-- "*" Disciplina : compÃµe
+    Curso "1" o-- "*" Disciplina : compõe
     Professor "1" --> "*" Disciplina : ministra
     Disciplina --> TipoDisciplina
     Disciplina --> StatusDisciplina
@@ -125,36 +171,6 @@ classDiagram
     Matricula --> StatusMatricula
     Aluno "1" --> "*" NotificacaoCobranca : gera
 
-    class AuthService {
-        +login(String login, String senha) LoginResponse
-        +validarSessao(String authHeader) Usuario
-        +exigirPerfil(String authHeader, PerfilUsuario... perfis) Usuario
-        +logout(String authHeader) void
-    }
-
-    class MatriculaService {
-        +matricularAluno(String alunoId, String disciplinaId, String semestre) Matricula
-        +cancelarMatricula(String alunoId, String matriculaId) void
-        +listarMatriculasAluno(String alunoId, String semestre) List~MatriculaDetalheDto~
-    }
-
-    class SecretariaService {
-        +criarCurso(Curso curso) Curso
-        +criarDisciplina(Disciplina disciplina) Disciplina
-        +gerarCurriculoSemestral(String semestre, List~String~ ids) CurriculoSemestral
-        +abrirPeriodoMatricula(String semestre) CurriculoSemestral
-        +encerrarPeriodoMatricula(String semestre) CurriculoSemestral
-    }
-
-    class ProfessorService {
-        +listarDisciplinasProfessor(String professorId) List~DisciplinaDetalheDto~
-        +listarAlunosDaDisciplina(String professorId, String disciplinaId) List~UsuarioResumoDto~
-    }
-
-    class SistemaCobrancasService {
-        +notificarInscricao(String alunoId, String semestre, List~String~ ids) NotificacaoCobranca
-        +listarPorAluno(String alunoId) List~NotificacaoCobranca~
-    }
-
+    AuthService --> PasswordUtil : valida hash
     MatriculaService --> SistemaCobrancasService : notifica
 ```

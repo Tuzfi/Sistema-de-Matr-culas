@@ -145,6 +145,13 @@ public class MatriculaService {
                 .stream()
                 .map(Matricula::getDisciplinaId)
                 .toList();
-        cobrancasService.notificarInscricao(alunoId, semestre, disciplinasIds);
+
+        List<String> codigos = new java.util.ArrayList<>();
+        int totalCreditos = 0;
+        for (Disciplina d : disciplinaRepository.findAllById(disciplinasIds)) {
+            codigos.add(d.getCodigo());
+            totalCreditos += d.getCreditos();
+        }
+        cobrancasService.notificarInscricao(alunoId, semestre, disciplinasIds, totalCreditos, codigos);
     }
 }

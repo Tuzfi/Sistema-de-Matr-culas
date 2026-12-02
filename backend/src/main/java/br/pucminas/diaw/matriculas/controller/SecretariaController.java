@@ -1,5 +1,6 @@
 package br.pucminas.diaw.matriculas.controller;
 
+import br.pucminas.diaw.matriculas.dto.AcademicoDtos.AtualizarUsuarioRequest;
 import br.pucminas.diaw.matriculas.dto.AcademicoDtos.CadastrarAlunoRequest;
 import br.pucminas.diaw.matriculas.dto.AcademicoDtos.CadastrarProfessorRequest;
 import br.pucminas.diaw.matriculas.dto.AcademicoDtos.CriarCursoRequest;
@@ -11,15 +12,20 @@ import br.pucminas.diaw.matriculas.model.Aluno;
 import br.pucminas.diaw.matriculas.model.CurriculoSemestral;
 import br.pucminas.diaw.matriculas.model.Curso;
 import br.pucminas.diaw.matriculas.model.Disciplina;
+import br.pucminas.diaw.matriculas.model.NotificacaoCobranca;
 import br.pucminas.diaw.matriculas.model.PerfilUsuario;
 import br.pucminas.diaw.matriculas.model.Professor;
 import br.pucminas.diaw.matriculas.service.AuthService;
 import br.pucminas.diaw.matriculas.service.SecretariaService;
+import br.pucminas.diaw.matriculas.service.SistemaCobrancasService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,10 +39,16 @@ import java.util.List;
 public class SecretariaController {
 
     private final SecretariaService secretariaService;
+    private final SistemaCobrancasService cobrancasService;
     private final AuthService authService;
 
-    public SecretariaController(SecretariaService secretariaService, AuthService authService) {
+    public SecretariaController(
+            SecretariaService secretariaService,
+            SistemaCobrancasService cobrancasService,
+            AuthService authService
+    ) {
         this.secretariaService = secretariaService;
+        this.cobrancasService = cobrancasService;
         this.authService = authService;
     }
 
@@ -158,5 +170,81 @@ public class SecretariaController {
     ) {
         authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
         return ResponseEntity.ok(secretariaService.encerrarPeriodoMatricula(semestre));
+    }
+
+    @GetMapping("/curriculos/todos")
+    public ResponseEntity<List<CurriculoSemestral>> listarCurriculos(
+            @RequestHeader(value = "Authorization", required = false) String authHeader
+    ) {
+        authService.validarSessao(authHeader);
+        return ResponseEntity.ok(secretariaService.listarCurriculos());
+    }
+
+    @PutMapping("/cursos/{id}")
+    public ResponseEntity<Curso> atualizarCurso(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @PathVariable String id,
+            @Valid @RequestBody CriarCursoRequest request
+    ) {
+        authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
+        return ResponseEntity.ok(secretariaService.atualizarCurso(id, request));
+    }
+
+    @DeleteMapping("/cursos/{id}")
+    public ResponseEntity<Void> excluirCurso(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @PathVariable String id
+    ) {
+        authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
+        secretariaService.excluirCurso(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/disciplinas/{id}")
+    public ResponseEntity<Disciplina> atualizarDisciplina(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @PathVariable String id,
+            @Valid @RequestBody CriarDisciplinaRequest request
+    ) {
+        authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
+        return ResponseEntity.ok(secretariaService.atualizarDisciplina(id, request));
+    }
+
+    @DeleteMapping("/disciplinas/{id}")
+    public ResponseEntity<Void> excluirDisciplina(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @PathVariable String id
+    ) {
+        authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
+        secretariaService.excluirDisciplina(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/usuarios/{id}")
+    public ResponseEntity<UsuarioResumoDto> atualizarUsuario(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @PathVariable String id,
+            @Valid @RequestBody AtualizarUsuarioRequest request
+    ) {
+        authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
+        return ResponseEntity.ok(secretariaService.atualizarUsuario(id, request));
+    }
+
+    @DeleteMapping("/usuarios/{id}")
+    public ResponseEntity<Void> excluirUsuario(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @PathVariable String id
+    ) {
+        authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
+        secretariaService.excluirUsuario(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/cobrancas")
+    public ResponseEntity<List<NotificacaoCobranca>> listarCobrancas(
+            @RequestHeader(value = "Authorization", required = false) String authHeader
+    ) {
+        authService.exigirPerfil(authHeader, PerfilUsuario.SECRETARIA);
+        return ResponseEntity.ok(cobrancasService.listarTodas());
     }
 }

@@ -46,6 +46,13 @@ public final class AcademicoDtos {
             @NotBlank(message = "Curso é obrigatório.") String cursoId
     ) {}
 
+    public record AtualizarUsuarioRequest(
+            @NotBlank(message = "Nome é obrigatório.") String nome,
+            String departamento,
+            String matricula,
+            String cursoId
+    ) {}
+
     public record GerarCurriculoRequest(
             @NotBlank(message = "Semestre é obrigatório.") String semestre,
             List<String> disciplinaIds
@@ -60,7 +67,10 @@ public final class AcademicoDtos {
             String id,
             String nome,
             String login,
-            PerfilUsuario perfil
+            PerfilUsuario perfil,
+            String matricula,
+            String cursoId,
+            String departamento
     ) {}
 
     public record DisciplinaDetalheDto(
@@ -71,6 +81,7 @@ public final class AcademicoDtos {
             TipoDisciplina tipo,
             StatusDisciplina status,
             String cursoId,
+            String cursoNome,
             String professorId,
             String professorNome,
             String semestre,

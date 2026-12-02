@@ -15,16 +15,18 @@ public class NotificacaoCobranca {
     private String alunoId;
     private String semestre;
     private List<String> disciplinasIds = new ArrayList<>();
+    private int totalCreditos;
     private LocalDateTime dataNotificacao = LocalDateTime.now();
     private String mensagem;
 
     public NotificacaoCobranca() {
     }
 
-    public NotificacaoCobranca(String alunoId, String semestre, List<String> disciplinasIds, String mensagem) {
+    public NotificacaoCobranca(String alunoId, String semestre, List<String> disciplinasIds, int totalCreditos, String mensagem) {
         this.alunoId = alunoId;
         this.semestre = semestre;
         this.disciplinasIds = disciplinasIds;
+        this.totalCreditos = totalCreditos;
         this.mensagem = mensagem;
     }
 
@@ -58,6 +60,14 @@ public class NotificacaoCobranca {
 
     public void setDisciplinasIds(List<String> disciplinasIds) {
         this.disciplinasIds = disciplinasIds;
+    }
+
+    public int getTotalCreditos() {
+        return totalCreditos;
+    }
+
+    public void setTotalCreditos(int totalCreditos) {
+        this.totalCreditos = totalCreditos;
     }
 
     public LocalDateTime getDataNotificacao() {

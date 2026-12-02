@@ -18,19 +18,34 @@ public class SistemaCobrancasService {
         this.notificacaoRepository = notificacaoRepository;
     }
 
-    public NotificacaoCobranca notificarInscricao(String alunoId, String semestre, List<String> disciplinasIds) {
+    public NotificacaoCobranca notificarInscricao(
+            String alunoId,
+            String semestre,
+            List<String> disciplinasIds,
+            int totalCreditos,
+            List<String> codigosDisciplinas
+    ) {
+        String resumoCodigos = codigosDisciplinas.isEmpty() ? "nenhuma" : String.join(", ", codigosDisciplinas);
         String mensagem = String.format(
-                "Cobrança atualizada para o semestre %s: %d disciplina(s) ativa(s).",
+                "Semestre %s: %d disciplina(s) (%s) — %d crédito(s) para cobrança.",
                 semestre,
-                disciplinasIds.size()
+                disciplinasIds.size(),
+                resumoCodigos,
+                totalCreditos
         );
-        NotificacaoCobranca notificacao = new NotificacaoCobranca(alunoId, semestre, disciplinasIds, mensagem);
+        NotificacaoCobranca notificacao = new NotificacaoCobranca(
+                alunoId, semestre, disciplinasIds, totalCreditos, mensagem
+        );
         NotificacaoCobranca salva = notificacaoRepository.save(notificacao);
-        log.info("[Sistema de Cobranças] Aluno={} | Semestre={} | Disciplinas={}", alunoId, semestre, disciplinasIds.size());
+        log.info("[Sistema de Cobranças] Aluno={} | {}", alunoId, mensagem);
         return salva;
     }
 
     public List<NotificacaoCobranca> listarPorAluno(String alunoId) {
         return notificacaoRepository.findByAlunoId(alunoId);
+    }
+
+    public List<NotificacaoCobranca> listarTodas() {
+        return notificacaoRepository.findAll();
     }
 }

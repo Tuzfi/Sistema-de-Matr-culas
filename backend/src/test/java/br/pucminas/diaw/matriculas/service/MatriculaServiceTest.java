@@ -66,7 +66,7 @@ class MatriculaServiceTest {
 
         assertEquals("a1", result.getAlunoId());
         assertEquals(1, disc.getAlunosIds().size());
-        verify(cobrancasService).notificarInscricao(eq("a1"), eq("2026/2"), any());
+        verify(cobrancasService).notificarInscricao(eq("a1"), eq("2026/2"), any(), Mockito.anyInt(), any());
     }
 
     @Test

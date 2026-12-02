@@ -30,10 +30,11 @@ export const api = {
   logout: () => request('/auth/logout', { method: 'POST' }),
   me: () => request('/auth/me'),
 
-  listarDisciplinas: (semestre = '2026/2') =>
-    request(`/secretaria/disciplinas?semestre=${encodeURIComponent(semestre)}`),
+  listarCurriculos: () => request('/secretaria/curriculos/todos'),
   buscarCurriculo: (semestre = '2026/2') =>
     request(`/secretaria/curriculos?semestre=${encodeURIComponent(semestre)}`),
+  gerarCurriculo: (semestre) =>
+    request('/secretaria/curriculos', { method: 'POST', body: JSON.stringify({ semestre }) }),
   abrirPeriodo: (semestre = '2026/2') =>
     request(`/secretaria/curriculos/abrir?semestre=${encodeURIComponent(semestre)}`, { method: 'POST' }),
   encerrarPeriodo: (semestre = '2026/2') =>
@@ -42,14 +43,28 @@ export const api = {
   listarCursos: () => request('/secretaria/cursos'),
   criarCurso: (payload) =>
     request('/secretaria/cursos', { method: 'POST', body: JSON.stringify(payload) }),
+  atualizarCurso: (id, payload) =>
+    request(`/secretaria/cursos/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  excluirCurso: (id) => request(`/secretaria/cursos/${id}`, { method: 'DELETE' }),
+
+  listarDisciplinas: (semestre = '2026/2') =>
+    request(`/secretaria/disciplinas?semestre=${encodeURIComponent(semestre)}`),
   criarDisciplina: (payload) =>
     request('/secretaria/disciplinas', { method: 'POST', body: JSON.stringify(payload) }),
+  atualizarDisciplina: (id, payload) =>
+    request(`/secretaria/disciplinas/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  excluirDisciplina: (id) => request(`/secretaria/disciplinas/${id}`, { method: 'DELETE' }),
+
   listarProfessores: () => request('/secretaria/professores'),
   cadastrarProfessor: (payload) =>
     request('/secretaria/professores', { method: 'POST', body: JSON.stringify(payload) }),
   listarAlunos: () => request('/secretaria/alunos'),
   cadastrarAluno: (payload) =>
     request('/secretaria/alunos', { method: 'POST', body: JSON.stringify(payload) }),
+  atualizarUsuario: (id, payload) =>
+    request(`/secretaria/usuarios/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  excluirUsuario: (id) => request(`/secretaria/usuarios/${id}`, { method: 'DELETE' }),
+  listarTodasCobrancas: () => request('/secretaria/cobrancas'),
 
   listarMinhasMatriculas: (semestre = '2026/2') =>
     request(`/matriculas?semestre=${encodeURIComponent(semestre)}`),

@@ -42,6 +42,7 @@ export default function ProfessorView() {
             <tr>
               <th>Código</th>
               <th>Nome</th>
+              <th>Curso</th>
               <th>Semestre</th>
               <th>Inscritos</th>
               <th>Status</th>
@@ -53,6 +54,7 @@ export default function ProfessorView() {
               <tr key={d.id}>
                 <td className="mono">{d.codigo}</td>
                 <td>{d.nome}</td>
+                <td>{d.cursoNome}</td>
                 <td className="mono">{d.semestre}</td>
                 <td className="mono">{d.totalInscritos}/{d.maxAlunos}</td>
                 <td>{d.status}</td>
@@ -78,6 +80,7 @@ export default function ProfessorView() {
             <table>
               <thead>
                 <tr>
+                  <th>Matrícula</th>
                   <th>Nome</th>
                   <th>Login</th>
                 </tr>
@@ -85,6 +88,7 @@ export default function ProfessorView() {
               <tbody>
                 {alunos.map((a) => (
                   <tr key={a.id}>
+                    <td className="mono">{a.matricula || '-'}</td>
                     <td>{a.nome}</td>
                     <td className="mono">{a.login}</td>
                   </tr>
